@@ -1,0 +1,53 @@
+:root{--bg:#12101f;--surface:#1e1a33;--surface2:#292344;--text:#f6f3ff;--muted:#c9c2e6;--accent:#ffd166;--accent2:#8ecae6;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#12101f,#1b1533);color:var(--text);line-height:1.6}
+.hero{padding:28px 20px 8px;max-width:680px;margin:0 auto;text-align:center}
+.brand{letter-spacing:.18em;font-size:.72rem;color:var(--accent2);margin:0}
+h1{font-size:2rem;margin:.2em 0}
+.lead{color:var(--muted)}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0}
+.badges li{background:var(--surface2);border:1px solid #453a75;padding:4px 10px;border-radius:999px;font-size:.8rem}
+main{max-width:680px;margin:0 auto;padding:12px 16px 40px}
+.card{background:var(--surface);border:1px solid #352d5c;border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hidden{display:none}
+label{display:block;margin:12px 0;font-weight:600}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #4a3f7d;background:#141126;color:var(--text);font-size:1rem;min-height:48px}
+textarea{min-height:auto}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-size:1rem;font-weight:700;min-height:48px;background:var(--surface2);color:var(--text)}
+button.primary{background:var(--accent);color:#231a00;width:100%}
+button.ghost{background:transparent;border:1px solid #4a3f7d}
+.privacy,.meta{color:var(--muted);font-size:.85rem}
+.score-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score-label{display:block;font-size:.8rem;color:var(--muted)}
+#score{font-size:2.2rem;color:var(--accent)}
+#stars{color:var(--accent);font-size:1.2rem;letter-spacing:.1em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.tarot{background:linear-gradient(160deg,#342a5e,#1d1838);border:1px solid var(--accent);border-radius:12px;padding:12px 8px;text-align:center;min-height:168px}
+.tarot .pos{font-size:.72rem;color:var(--accent2);letter-spacing:.08em}
+.tarot .symbol{font-size:2rem;display:block;margin:6px 0}
+.tarot .symbol.reversed{transform:rotate(180deg)}
+.tarot h4{margin:4px 0;font-size:.95rem}
+.tarot p{font-size:.78rem;color:var(--muted);margin:0}
+.detail h3{margin:14px 0 2px;font-size:.95rem;color:var(--accent2)}
+.detail p{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions button{flex:1 1 30%}
+#buy-link{display:inline-block;background:var(--accent);color:#221a3a;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+#deep-lock input{width:100%;padding:10px;border-radius:8px;border:1px solid #453a75;background:#171233;color:var(--ink);margin:6px 0;box-sizing:border-box}
+#deep-lock button{width:100%}
+.deep-head{margin-top:18px}
+.deep-head button{width:100%;background:var(--accent2);color:#0d2231}
+.deep{margin-top:12px;border-top:1px solid #453a75;padding-top:8px}
+.deep-theme{font-weight:700;color:var(--accent)}
+.deep h4{margin:14px 0 4px;color:var(--accent2)}
+.deep ol,.deep ul{margin:0;padding-left:20px}
+.copy-fallback{margin-top:12px}
+.copy-fallback textarea{background:#141126}
+.history{padding-left:18px}
+.history li{margin:6px 0;font-size:.9rem}
+@media (max-width:480px){
+  h1{font-size:1.7rem}
+  .cards{grid-template-columns:1fr}
+  .tarot{min-height:auto}
+  .actions button{flex:1 1 100%}
+}
