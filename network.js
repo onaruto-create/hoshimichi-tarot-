@@ -1,0 +1,42 @@
+/*
+ * 自社サイト相互送客ネットワーク枠
+ * 使い方: 各サイトのページに <div id="network-picks"></div> と
+ * このスクリプトの読み込みを置く。他サイトからは
+ * https://hoshimichi-tarot.netlify.app/network.js を読み込むことで、
+ * 一覧の更新が全サイトへ一括で反映される。
+ * 自サイトは自動で除外され、他サイトが無い場合は枠ごと表示されない。
+ */
+(function () {
+  var SITES = [
+    { name: "ホシミチ・タロット", url: "https://hoshimichi-tarot.netlify.app/", host: "hoshimichi-tarot.netlify.app", desc: "登録不要・無料のタロット3枚引き占い" }
+  ];
+  function pickSites(sites, currentHost, max) {
+    var picked = [];
+    for (var i = 0; i < sites.length && picked.length < max; i++) {
+      if (sites[i].host !== currentHost) picked.push(sites[i]);
+    }
+    return picked;
+  }
+  function renderNetwork(doc, loc) {
+    var box = doc.getElementById("network-picks");
+    if (!box) return 0;
+    var picks = pickSites(SITES, loc.hostname, 3);
+    if (!picks.length) { box.style.display = "none"; return 0; }
+    var html = "<h2>他の占い・診断サイト</h2>";
+    for (var i = 0; i < picks.length; i++) {
+      html += '<p><a href="' + picks[i].url + '">' + picks[i].name + "</a> - " + picks[i].desc + "</p>";
+    }
+    box.innerHTML = html;
+    return picks.length;
+  }
+  if (typeof window !== "undefined") {
+    window.__NETWORK__ = { SITES: SITES, pickSites: pickSites, renderNetwork: renderNetwork };
+    if (typeof document !== "undefined") {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { renderNetwork(document, location); });
+      } else {
+        renderNetwork(document, location);
+      }
+    }
+  }
+})();
