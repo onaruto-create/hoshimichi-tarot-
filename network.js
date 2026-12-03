@@ -10,7 +10,9 @@
   var SITES = [
     { name: "ホシミチ・タロット", url: "https://hoshimichi-tarot.netlify.app/", host: "hoshimichi-tarot.netlify.app", desc: "登録不要・無料のタロット3枚引き占い" },
     { name: "ホシミチ相性占い", url: "https://hoshimichi-aishou.netlify.app/", host: "hoshimichi-aishou.netlify.app", desc: "登録不要・無料の2人の相性占い" },
-    { name: "ホシミチ夢占い辞典", url: "https://hoshimichi-yume.netlify.app/", host: "hoshimichi-yume.netlify.app", desc: "見た夢の意味を引ける夢占い辞典" }
+    { name: "ホシミチ夢占い辞典", url: "https://hoshimichi-yume.netlify.app/", host: "hoshimichi-yume.netlify.app", desc: "見た夢の意味を引ける夢占い辞典" },
+    { name: "ホシミチ誕生日占い", url: "https://hoshimichi-birthday.netlify.app/", host: "hoshimichi-birthday.netlify.app", desc: "366日すべての誕生日を解説する誕生日占い" },
+    { name: "ホシミチ数秘術", url: "https://hoshimichi-numerology.netlify.app/", host: "hoshimichi-numerology.netlify.app", desc: "生年月日から運命数を診断する数秘術" }
   ];
   function pickSites(sites, currentHost, max) {
     var picked = [];
