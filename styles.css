@@ -56,3 +56,6 @@ button.ghost{background:transparent;border:1px solid #4a3f7d}
   .tarot{min-height:auto}
   .actions button{flex:1 1 100%}
 }
+.network-top{display:none;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid #453a75;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+.network-top span{color:var(--muted)}
+.network-top a{color:var(--accent);font-weight:700;text-decoration:none}

@@ -19,15 +19,32 @@
     return picked;
   }
   function renderNetwork(doc, loc) {
-    var box = doc.getElementById("network-picks");
-    if (!box) return 0;
     var picks = pickSites(SITES, loc.hostname, 3);
-    if (!picks.length) { box.style.display = "none"; return 0; }
-    var html = "<h2>他の占い・診断サイト</h2>";
-    for (var i = 0; i < picks.length; i++) {
-      html += '<p><a href="' + picks[i].url + '">' + picks[i].name + "</a> - " + picks[i].desc + "</p>";
+    var box = doc.getElementById("network-picks");
+    if (box) {
+      if (!picks.length) {
+        box.style.display = "none";
+      } else {
+        var html = "<h2>他の占い・診断サイト</h2>";
+        for (var i = 0; i < picks.length; i++) {
+          html += '<p><a href="' + picks[i].url + '">' + picks[i].name + "</a> - " + picks[i].desc + "</p>";
+        }
+        box.innerHTML = html;
+      }
     }
-    box.innerHTML = html;
+    var top = doc.getElementById("network-top");
+    if (top) {
+      if (!picks.length) {
+        top.style.display = "none";
+      } else {
+        var links = "";
+        for (var j = 0; j < picks.length; j++) {
+          links += '<a href="' + picks[j].url + '">' + picks[j].name + "</a>";
+        }
+        top.innerHTML = "<span>姉妹サイト</span>" + links;
+        top.style.display = "flex";
+      }
+    }
     return picks.length;
   }
   if (typeof window !== "undefined") {
