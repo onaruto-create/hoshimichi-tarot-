@@ -8,7 +8,8 @@
  */
 (function () {
   var SITES = [
-    { name: "ホシミチ・タロット", url: "https://hoshimichi-tarot.netlify.app/", host: "hoshimichi-tarot.netlify.app", desc: "登録不要・無料のタロット3枚引き占い" }
+    { name: "ホシミチ・タロット", url: "https://hoshimichi-tarot.netlify.app/", host: "hoshimichi-tarot.netlify.app", desc: "登録不要・無料のタロット3枚引き占い" },
+    { name: "ホシミチ相性占い", url: "https://hoshimichi-aishou.netlify.app/", host: "hoshimichi-aishou.netlify.app", desc: "登録不要・無料の2人の相性占い" }
   ];
   function pickSites(sites, currentHost, max) {
     var picked = [];
