@@ -78,6 +78,10 @@ function computeDeepReading(reading, input){
 
 /* 有料ゲート（深掘り鑑定）: Stripe Payment Link で購入し、完了画面に表示される
    解除コードを入力すると端末に保存されて開く方式。サーバー検証は行わない簡易方式です。 */
+const SITE_URL = "https://hoshimichi-tarot.netlify.app/";
+function buildShareText(reading){
+  return reading.category.label + "の運勢は" + reading.score + "点でした。今日の一歩は「" + reading.category.action + "」 #ホシミチタロット";
+}
 const BUY_URL = "https://buy.stripe.com/bJeeVf6440t56ob95n6oo00";
 const UNLOCK_CODE = "HOSHI300";
 const UNLOCK_KEY = "hoshimichi_unlocked";
@@ -186,8 +190,13 @@ lastResultText = [
 ...reading.picked.map((p,i)=> POSITIONS[i] + ": " + p.card.name + (p.reversed?"（逆位置）":"（正位置）") + " - " + p.card.keyword),
 "今日の一歩: " + reading.category.action,
 "ラッキーカラー: " + reading.lucky,
-"※エンターテインメントです"
+"※エンターテインメントです",
+"",
+"ホシミチ・タロット " + SITE_URL
 ].join("\n");
+const shareText = buildShareText(reading);
+document.getElementById("x-share").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(SITE_URL);
+document.getElementById("line-share").href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(SITE_URL) + "&text=" + encodeURIComponent(shareText);
 saveHistory(reading);
 document.getElementById("copy-fallback").classList.add("hidden");
 document.getElementById("copy-status").textContent = "";
@@ -305,4 +314,4 @@ renderHistory();
 renderHistory();
 
 // テスト/検証用に公開（画面には表示されません）
-window.__HOSHIMICHI__ = { arcanaCount: MAJOR_ARCANA.length, categories: Object.keys(CATEGORIES), computeReading, computeDeepReading, scoreBand, attemptCopy, validateUnlockCode, isUnlocked, markUnlocked, BUY_URL };
+window.__HOSHIMICHI__ = { arcanaCount: MAJOR_ARCANA.length, categories: Object.keys(CATEGORIES), computeReading, computeDeepReading, scoreBand, attemptCopy, validateUnlockCode, isUnlocked, markUnlocked, BUY_URL, buildShareText, SITE_URL };

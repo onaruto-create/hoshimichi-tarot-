@@ -7,7 +7,7 @@
 
 すべての処理はブラウザ内で完結し、入力内容が外部に送信されることはありません。
 
-公開ページ: https://onaruto-create.github.io/hoshimichi-tarot-/
+公開ページ: https://hoshimichi-tarot.netlify.app/
 
 本サービスはエンターテインメントです。占い結果を医療・法律・投資など重要な意思決定の根拠にしないでください。
 

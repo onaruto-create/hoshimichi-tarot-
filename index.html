@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ホシミチ・タロット | 登録不要・30秒の3枚引き占い</title>
 <meta name="description" content="登録不要、無料、スマホ専用設計。悩みのカテゴリを選ぶだけで、タロット3枚引きと今日の一歩が30秒でわかります。入力は端末の外に送信されません。">
+<link rel="canonical" href="https://hoshimichi-tarot.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ホシミチ・タロット">
+<meta property="og:title" content="ホシミチ・タロット | 登録不要・30秒の3枚引き占い">
+<meta property="og:description" content="登録不要・無料のタロット3枚引き。恋愛・仕事・金運・人間関係・今日の運勢を30秒で占えます。">
+<meta property="og:url" content="https://hoshimichi-tarot.netlify.app/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -83,6 +90,8 @@
     <div class="actions">
       <button type="button" id="again-btn">もう一度占う（再実行）</button>
       <button type="button" id="copy-btn">結果をコピーする</button>
+      <a id="x-share" class="share-btn" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <a id="line-share" class="share-btn" href="#" target="_blank" rel="noopener">LINEで送る</a>
       <button type="button" id="reset-btn" class="ghost">入力に戻る</button>
     </div>
     <p id="copy-status" class="meta" role="status"></p>
@@ -98,6 +107,18 @@
     <ul id="history" class="history"><li class="meta">まだ履歴はありません</li></ul>
     <button type="button" id="clear-history" class="ghost">履歴を消す</button>
   </section>
+
+  <nav class="card links" aria-label="タロットの読み物">
+    <h2>タロットの読み物</h2>
+    <ul>
+      <li><a href="cards.html">大アルカナ22枚の意味一覧（正位置・逆位置）</a></li>
+      <li><a href="love.html">恋愛運のタロット占い</a></li>
+      <li><a href="work.html">仕事運のタロット占い</a></li>
+      <li><a href="money.html">金運のタロット占い</a></li>
+      <li><a href="relations.html">人間関係のタロット占い</a></li>
+      <li><a href="today.html">今日の運勢のタロット占い</a></li>
+    </ul>
+  </nav>
 
   <section class="card plan" aria-labelledby="plan-title">
     <h2 id="plan-title">料金について</h2>
